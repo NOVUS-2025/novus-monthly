@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVUS月謝管理</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+body {
+  font-family: sans-serif;
+  background: #eef8fc;
+  padding: 20px;
+  text-align: center;
+}
+.card {
+  background: white;
+  padding: 30px 15px;
+  border-radius: 15px;
+  margin-top: 30px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>NOVUS 月謝管理</h2>
+<p id="status">LINEとの接続を準備しています…</p>
+</div>
+
+<script>
+const LIFF_ID = "2013015927-JUbwy9Pr";
+
+async function startLiff() {
+  const status = document.getElementById("status");
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    status.textContent = "LIFF初期化成功！";
+  } catch (error) {
+    status.textContent = "接続エラー：" + error.message;
+  }
+}
+
+startLiff();
+</script>
+</body>
+</html>
