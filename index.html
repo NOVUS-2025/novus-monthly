@@ -7,19 +7,19 @@
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
 body {
-  font-family: sans-serif;
-  background: #eef8fc;
-  padding: 20px;
-  text-align: center;
+font-family: sans-serif;
+background: #eef8fc;
+padding: 20px;
+text-align: center;
 }
 .card {
-  background: white;
-  padding: 30px 15px;
-  border-radius: 15px;
-  margin-top: 30px;
+background: white;
+padding: 30px 15px;
+border-radius: 15px;
+margin-top: 30px;
 }
 #status {
-  color: #258bb8;
+color: #258bb8;
 }
 </style>
 </head>
@@ -34,42 +34,42 @@ const LIFF_ID = "2013015927-JUbwy9Pr";
 const GAS_URL = "https://script.google.com/macros/s/AKfycbzGsT36ukMJwlKk52j_rVvDyuk3jurzSBs4dXL87AoTRMsEO5xbwI1aN5PaXS7Po2vFTw/exec";
 
 async function startLiff() {
-  const status = document.getElementById("status");
+const status = document.getElementById("status");
 
-  try {
-    await liff.init({ liffId: LIFF_ID });
+try {
+await liff.init({ liffId: LIFF_ID });
 
-    if (!liff.isInClient() && !liff.isLoggedIn()) {
-      status.textContent = "LINEログインへ移動します…";
-      liff.login({ redirectUri: window.location.href });
-      return;
-    }
+if (!liff.isInClient() && !liff.isLoggedIn()) {
+status.textContent = "LINEログインへ移動します…";
+liff.login({ redirectUri: window.location.href });
+return;
+}
 
-    const idToken = liff.getIDToken();
+const idToken = liff.getIDToken();
 
-    if (!idToken) {
-      status.textContent = "本人確認情報を取得できません。LINE公式アカウントから開き直してください。";
-      return;
-    }
+if (!idToken) {
+status.textContent = "本人確認情報を取得できません。LINE公式アカウントから開き直してください。";
+return;
+}
 
-    status.textContent = "月謝情報を読み込んでいます…";
+status.textContent = "月謝情報を読み込んでいます…";
 
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = GAS_URL;
+const form = document.createElement("form");
+form.method = "POST";
+form.action = GAS_URL;
 
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = "id_token";
-    input.value = idToken;
+const input = document.createElement("input");
+input.type = "hidden";
+input.name = "id_token";
+input.value = idToken;
 
-    form.appendChild(input);
-    document.body.appendChild(form);
-    form.submit();
+form.appendChild(input);
+document.body.appendChild(form);
+form.submit();
 
-  } catch (error) {
-    status.textContent = "接続エラー：" + error.message;
-  }
+} catch (error) {
+status.textContent = "接続エラー：" + error.message;
+}
 }
 
 startLiff();
